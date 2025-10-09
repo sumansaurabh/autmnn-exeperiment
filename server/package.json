@@ -89,6 +89,7 @@
     "resend": "^4.1.1",
     "stripe": "^18.4.0",
     "svix": "^1.45.1",
+    "@paypal/checkout-server-sdk": "^1.0.3",
     "tsc-alias": "^1.8.16",
     "ws": "^8.18.0",
     "zod": "^3.25.23"
