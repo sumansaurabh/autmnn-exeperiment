@@ -12,6 +12,7 @@ import { handleDeleteOrg } from "./handlers/handleDeleteOrg.js";
 import { handleGetInvites } from "./handlers/handleGetInvites.js";
 import { handleConnectStripe } from "./handlers/handleConnectStripe.js";
 import { handleDeleteStripe } from "./handlers/handleDeleteStripe.js";
+import { handleConnectRazorpay } from "./handlers/handleConnectRazorpay.js";
 import { handleGetOrg } from "./handlers/handleGetOrg.js";
 
 export const orgRouter: Router = express.Router();
@@ -32,6 +33,8 @@ orgRouter.get("", handleGetOrg);
 orgRouter.post("/stripe", handleConnectStripe);
 
 orgRouter.delete("/stripe", handleDeleteStripe);
+
+orgRouter.post("/razorpay", handleConnectRazorpay);
 
 // async (req: any, res) => {
 //   try {

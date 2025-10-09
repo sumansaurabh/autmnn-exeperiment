@@ -8,6 +8,7 @@ import { PageSectionHeader } from "@/components/general/PageSectionHeader";
 import { PublishableKeySection } from "./publishable-key";
 import { useAutumnFlags } from "@/hooks/common/useAutumnFlags";
 import { ConfigureStripe } from "./configure-stripe/ConfigureStripe";
+import { ConfigureRazorpay } from "./configure-razorpay/ConfigureRazorpay";
 import { useAppQueryStates } from "@/hooks/common/useAppQueryStates";
 import { useDevQuery } from "@/hooks/queries/useDevQuery";
 
@@ -32,6 +33,7 @@ export default function DevScreen() {
 			)}
 
 			{tab === "stripe" && <ConfigureStripe />}
+			{tab === "razorpay" && <ConfigureRazorpay />}
 			{tab === "webhooks" && webhooks && svixDashboardUrl && (
 				<ConfigureWebhookSection dashboardUrl={svixDashboardUrl} />
 			)}

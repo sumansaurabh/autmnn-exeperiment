@@ -13,6 +13,10 @@ export class OrgService {
 		return await axiosInstance.post(`/organization/stripe`, data);
 	}
 
+	static async connectRazorpay(axiosInstance: AxiosInstance, data: any) {
+		return await axiosInstance.post(`/organization/razorpay`, data);
+	}
+
 	static async disconnectStripe(axiosInstance: AxiosInstance) {
 		return await axiosInstance.delete(`/organization/stripe`);
 	}
