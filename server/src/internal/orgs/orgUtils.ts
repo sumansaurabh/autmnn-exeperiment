@@ -65,6 +65,25 @@ export const isStripeConnected = ({
 	}
 };
 
+export const isRazorpayConnected = ({
+	org,
+	env,
+}: {
+	org: Organization;
+	env?: AppEnv;
+}) => {
+	if (env === AppEnv.Sandbox) {
+		return notNullish(org.razorpay_config?.test_api_key);
+	} else if (env === AppEnv.Live) {
+		return notNullish(org.razorpay_config?.live_api_key);
+	} else {
+		return (
+			notNullish(org.razorpay_config?.test_api_key) &&
+			notNullish(org.razorpay_config?.live_api_key)
+		);
+	}
+};
+
 export const constructOrg = ({ id, slug }: { id: string; slug: string }) => {
 	return {
 		id,
