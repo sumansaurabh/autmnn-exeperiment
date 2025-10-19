@@ -20,6 +20,9 @@ import { customerProducts } from "../models/cusProductModels/cusProductTable.js"
 import { customerPrices } from "../models/cusProductModels/cusPriceModels/cusPriceTable.js";
 import { customerEntitlements } from "../models/cusProductModels/cusEntModels/cusEntTable.js";
 
+// Payment Tables
+import { payments, refunds, paymentMethods, webhookEvents } from "../models/paymentModels/paymentTables.js";
+
 // Other Tables
 import { apiKeys } from "../models/devModels/apiKeyTable.js";
 import { metadata } from "../models/otherModels/metadataTable.js";
@@ -63,8 +66,8 @@ import { rewardProgramRelations } from "../models/rewardModels/rewardProgramMode
 import { referralCodeRelations } from "../models/rewardModels/referralModels/referralCodeRelations.js";
 import { rewardRedemptionRelations } from "../models/rewardModels/referralModels/rewardRedemptionRelations.js";
 
-// Migration Relations
-import { migrationErrorRelations } from "../models/migrationModels/migrationErrorRelations.js";
+// Payment Relations
+import { paymentsRelations, refundsRelations, paymentMethodsRelations, webhookEventsRelations } from "../models/paymentModels/paymentRelations.js";
 
 // Analytics Tables
 import { actions } from "../models/analyticsModels/actionTable.js";
@@ -113,6 +116,11 @@ export {
 	events,
 	replaceables,
 	rollovers,
+	// Payment Tables
+	payments,
+	refunds,
+	paymentMethods,
+	webhookEvents,
 	// Auth
 	user,
 	session,
@@ -140,6 +148,11 @@ export {
 	replaceableRelations,
 	invoiceRelations,
 	rolloverRelations,
+	// Payment Relations
+	paymentsRelations,
+	refundsRelations,
+	paymentMethodsRelations,
+	webhookEventsRelations,
 	// Auth Relations
 	userRelations,
 	memberRelations,

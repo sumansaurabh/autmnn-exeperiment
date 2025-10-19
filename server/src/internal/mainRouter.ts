@@ -21,6 +21,7 @@ import rateLimit from "express-rate-limit";
 import { trmnlRouter } from "./api/trmnl/trmnlRouter.js";
 import { trmnlAuthMiddleware } from "@/middleware/trmnlAuthMiddleware.js";
 import { viewsRouter } from "./saved-views/savedViewsRouter.js";
+import { paymentsRouter } from "./payments/paymentsRouter.js";
 
 const mainRouter: Router = Router();
 
@@ -39,6 +40,7 @@ mainRouter.use("/dev", devRouter);
 mainRouter.use("/customers", withOrgAuth, cusRouter);
 mainRouter.use("/query", withOrgAuth, analyticsRouter);
 mainRouter.use("/saved_views", withOrgAuth, viewsRouter);
+mainRouter.use("/payments", withOrgAuth, paymentsRouter);
 
 mainRouter.use("/trmnl", trmnlRouter);
 
