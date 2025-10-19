@@ -85,6 +85,7 @@
     "posthog-node": "^4.17.2",
     "puppeteer-core": "^24.14.0",
     "react": "^18.2.0",
+    "razorpay": "^2.9.4",
     "recaseai": "^0.0.37",
     "resend": "^4.1.1",
     "stripe": "^18.4.0",

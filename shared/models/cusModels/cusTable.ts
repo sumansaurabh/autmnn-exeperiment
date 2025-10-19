@@ -10,10 +10,15 @@ import { collatePgColumn } from "../../db/utils.js";
 import { organizations } from "../orgModels/orgTable.js";
 import { sql } from "drizzle-orm";
 
-export type CustomerProcessor = {
-	type: "stripe";
-	id: string;
-};
+export type CustomerProcessor =
+	| {
+			type: "stripe";
+			id: string;
+	  }
+	| {
+			type: "razorpay";
+			id: string;
+	  };
 
 export const customers = pgTable(
 	"customers",

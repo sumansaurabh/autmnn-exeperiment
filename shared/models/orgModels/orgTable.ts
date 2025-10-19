@@ -26,6 +26,18 @@ export type StripeConfig = {
 	success_url?: string;
 };
 
+export type RazorpayConfig = {
+	test_api_key?: string;
+	test_api_secret?: string;
+	live_api_key?: string;
+	live_api_secret?: string;
+	test_webhook_secret?: string;
+	live_webhook_secret?: string;
+
+	sandbox_success_url?: string;
+	success_url?: string;
+};
+
 export type OrgProcessorConfig = {
 	success_url: string;
 };
@@ -53,6 +65,10 @@ export const organizations = pgTable(
 		stripe_config: jsonb("stripe_config").$type<StripeConfig>(),
 		test_pkey: text("test_pkey"),
 		live_pkey: text("live_pkey"),
+
+		// Razorpay
+		razorpay_connected: boolean("razorpay_connected").default(false),
+		razorpay_config: jsonb("razorpay_config").$type<RazorpayConfig>(),
 		svix_config: jsonb("svix_config")
 			.$type<SvixConfig>()
 			.default(sql`'{}'::jsonb`),

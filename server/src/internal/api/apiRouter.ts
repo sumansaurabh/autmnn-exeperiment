@@ -25,6 +25,10 @@ import { internalFeatureRouter } from "../features/internalFeatureRouter.js";
 import { analyticsRouter } from "../analytics/analyticsRouter.js";
 import { handleConnectStripe } from "../orgs/handlers/handleConnectStripe.js";
 import { handleDeleteStripe } from "../orgs/handlers/handleDeleteStripe.js";
+import {
+	handleConnectRazorpay,
+	handleDeleteRazorpay,
+} from "../orgs/handlers/handleConnectRazorpay.js";
 
 import { refreshCacheMiddleware } from "@/middleware/refreshCacheMiddleware.js";
 import { platformRouter } from "../platform/platformRouter.js";
@@ -72,6 +76,8 @@ apiRouter.use("/platform", platformRouter);
 // Used for tests...
 apiRouter.post("/organization/stripe", handleConnectStripe);
 apiRouter.delete("/organization/stripe", handleDeleteStripe);
+apiRouter.post("/organization/razorpay", handleConnectRazorpay);
+apiRouter.delete("/organization/razorpay", handleDeleteRazorpay);
 apiRouter.get("/organization", handleGetOrg);
 
 export { apiRouter };
